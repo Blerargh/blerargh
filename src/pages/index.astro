@@ -14,9 +14,23 @@ import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { sectionById, sections } from '../data/sections';
 import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: new URL(withBase(''), Astro.site).href,
+  sameAs: profile.links.map((link) => link.href),
+  affiliation: { '@type': 'CollegeOrUniversity', name: profile.affiliation },
+};
 ---
 
-<Base title={profile.name}>
+<Base
+  title={profile.name}
+  description={`${profile.name}: ${profile.headline}`}
+  structuredData={structuredData}
+>
   <NavBar name={profile.name} sections={sections} />
   <main id="main" class="wrap">
     <section id="top" aria-label="Introduction">

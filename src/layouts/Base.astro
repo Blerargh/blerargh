@@ -1,20 +1,34 @@
 ---
 import '../styles/global.css';
 import { withBase } from '../lib/paths';
+import { toJsonLd } from '../lib/structured-data';
 
 interface Props {
   title: string;
+  description: string;
+  /** schema.org data for the page; serialised into a JSON-LD block. */
+  structuredData?: Record<string, unknown>;
 }
 
-const { title } = Astro.props;
+const { title, description, structuredData } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(withBase('og.png'), Astro.site).href;
+const structuredJson = structuredData && toJsonLd(structuredData);
 
 // Applies a saved theme before first paint; without one the system setting decides.
+// The storage key and values must match src/scripts/theme.ts; this script cannot import it.
+// Shipped inline so it blocks first paint. The policy meta element follows it in the head; the hash
+// keeps it allowed wherever the policy applies and is computed from this text, so the two cannot drift.
 const themeScript = `try {
   const saved = localStorage.getItem('theme');
   if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
 } catch {
   // Storage can be blocked; the system setting then applies.
 }`;
+// `Astro.csp` is absent in the dev server, which does not apply the policy.
+const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(themeScript));
+Astro.csp?.insertScriptHash(`sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}`);
 ---
 
 <!doctype html>
@@ -22,8 +36,17 @@ const themeScript = `try {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    {structuredJson && <script type="application/ld+json" set:html={structuredJson} />}
     <script is:inline set:html={themeScript} />
   </head>
   <body>

@@ -18,3 +18,16 @@ for (const width of [1280, 320]) {
     });
   }
 }
+
+for (const scheme of ['dark', 'light'] as const) {
+  test(`the not-found page has no WCAG 2.2 AA violation in the ${scheme} colour scheme`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('missing');
+
+    const results = await new AxeBuilder({ page }).withTags(WCAG_22_AA).analyze();
+
+    expect(results.violations).toEqual([]);
+  });
+}

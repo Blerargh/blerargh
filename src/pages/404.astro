@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/paths';
+---
+
+<Base title="Page not found" description="This page does not exist.">
+  <main id="main" class="wrap py-24">
+    <h1 class="text-[40px] font-bold leading-[1.05] tracking-[-0.02em]">Page not found</h1>
+    <p class="mt-4 max-w-[56ch] text-[19px] text-soft">There is nothing at this address.</p>
+    <p class="mt-6"><a href={withBase('')} class="inline-block py-1">Back to the home page</a></p>
+  </main>
+</Base>
