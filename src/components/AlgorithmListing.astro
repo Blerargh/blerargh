@@ -1,16 +1,24 @@
 ---
-import type { Profile } from '../data/types';
+import { findSection } from '../lib/sections';
+import type { NumberedSection, Profile } from '../data/types';
 
 interface Props {
   introduce: Profile['introduce'];
   links: Profile['links'];
+  sections: readonly NumberedSection[];
 }
 
-const { introduce, links } = Astro.props;
+const { introduce, links, sections } = Astro.props;
+// Each "see §" comment resolves its section once, for the link's number and its hidden title.
+const exp = findSection(sections, 'exp');
+const proj = findSection(sections, 'proj');
+const contact = findSection(sections, 'contact');
 
 const variable = 'font-mono text-[0.88em] text-accent not-italic';
 const line = 'grid grid-cols-[32px_1fr] gap-x-2 wide:grid-cols-[40px_1fr_auto]';
 const note = 'comment note col-start-2 wide:col-auto wide:whitespace-nowrap';
+// The enlarged touch area is for phones only: on a wide screen the lines sit close enough for it to cover the link above.
+const link = 'relative after:absolute after:-inset-3.5 wide:after:hidden';
 // Real spaces keep the operator apart in the text a screen reader or a copy reads.
 const operator = 'mx-[0.15em] text-muted';
 ---
@@ -32,9 +40,11 @@ const operator = 'mx-[0.15em] text-muted';
     </li>
     <li class={line}>
       <span><var class={variable}>work</var><span class={operator}> ← </span>{introduce.work}</span>
+      <span class={note}>see <a href={`#${exp.id}`} class={link}>§{exp.number}<span class="sr-only"> {exp.title}</span></a></span>
     </li>
     <li class={line}>
       <span><b>for each</b> project <var class={variable}>p</var> in selected work <b>do</b></span>
+      <span class={note}>see <a href={`#${proj.id}`} class={link}>§{proj.number}<span class="sr-only"> {proj.title}</span></a></span>
     </li>
     <li class={line}>
       <span class="pl-8">show <var class={variable}>p.problem</var>, <var class={variable}>p.role</var>, <var class={variable}>p.stack</var>, <var class={variable}>p.result</var></span>
@@ -44,6 +54,7 @@ const operator = 'mx-[0.15em] text-muted';
     </li>
     <li class={line}>
       <span><b>return</b> {['resume', ...links.map((item) => item.label), 'email'].join(', ')}</span>
+      <span class={note}>see <a href={`#${contact.id}`} class={link}>§{contact.number}<span class="sr-only"> {contact.title}</span></a></span>
     </li>
   </ol>
 </figure>

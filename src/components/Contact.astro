@@ -1,0 +1,54 @@
+---
+import { outlinedButton } from '../lib/button';
+import { withBase } from '../lib/paths';
+import type { Profile } from '../data/types';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<p class="mt-6 text-[19px]">
+  I'm looking for {profile.lookingFor}. Email is the quickest way to reach me.
+</p>
+<ul role="list" aria-labelledby="contact" class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-2">
+  <li class="w-full wide:w-auto">
+    <a href={`mailto:${profile.email}`} class={outlinedButton}>
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+        <path d="m3 7 9 6 9-6"></path>
+      </svg>
+      {profile.email}
+    </a>
+  </li>
+  {
+    profile.links.map((item) => (
+      <li>
+        <a href={item.href} rel="noopener noreferrer" class="tap">
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+  {
+    profile.resumes.map((resume) => (
+      <li>
+        <a href={withBase(resume.file)} class="tap">
+          {resume.role} resume
+        </a>
+      </li>
+    ))
+  }
+</ul>

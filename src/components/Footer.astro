@@ -1,0 +1,16 @@
+---
+interface Props {
+  location: string;
+}
+
+const { location } = Astro.props;
+
+// The build can run in another time zone; the date shown is Singapore's. en-CA formats as YYYY-MM-DD.
+const builtOn = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore' }).format(new Date());
+---
+
+<footer class="wrap">
+  <p class="mt-20 border-t border-rule pt-4 pb-8 text-[14px] text-muted">
+    Last updated {builtOn} · {location}
+  </p>
+</footer>

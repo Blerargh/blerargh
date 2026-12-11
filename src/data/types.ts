@@ -83,5 +83,22 @@ export type Project = ProjectBase &
     | { readonly note: string; readonly links?: never }
   );
 
+export interface Award {
+  readonly name: string;
+  readonly result: string;
+  readonly year: number;
+}
+
+export interface SkillGroup {
+  readonly label: string;
+  readonly items: NonEmpty<string>;
+}
+
 /** A list the page cannot do without: an empty one is a type error. */
 export type NonEmpty<T> = readonly [T, ...T[]];
+
+export interface About {
+  readonly paragraphs: readonly string[];
+  readonly awards: NonEmpty<Award>;
+  readonly skills: NonEmpty<SkillGroup>;
+}
