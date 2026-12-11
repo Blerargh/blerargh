@@ -2,10 +2,12 @@
 import AlgorithmListing from '../components/AlgorithmListing.astro';
 import Hero from '../components/Hero.astro';
 import NavBar from '../components/NavBar.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Section from '../components/Section.astro';
 import TimelineEntry from '../components/TimelineEntry.astro';
 import { experience } from '../data/experience';
 import { profile } from '../data/profile';
+import { projects } from '../data/projects';
 import { sectionById, sections } from '../data/sections';
 import Base from '../layouts/Base.astro';
 ---
@@ -20,6 +22,13 @@ import Base from '../layouts/Base.astro';
     </section>
     <Section section={sectionById('exp')}>
       {experience.map((entry) => <TimelineEntry entry={entry} />)}
+    </Section>
+    <Section section={sectionById('proj')}>
+      <div
+        class="mt-8 grid grid-cols-1 gap-6 wide:grid-cols-2 [&>:last-child:nth-child(odd)]:col-span-full"
+      >
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
     </Section>
   </main>
 </Base>

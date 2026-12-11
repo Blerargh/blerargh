@@ -3,6 +3,7 @@ import type { NumberedSection, Section } from './types';
 
 const list = [
   { id: 'exp', label: 'Experience', title: 'Experience and education' },
+  { id: 'proj', label: 'Projects', title: 'Projects' },
 ] as const satisfies readonly Section[];
 
 export type SectionId = (typeof list)[number]['id'];

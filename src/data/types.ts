@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 /** Every link leaves the site, so `href` is an absolute https address. */
 export interface LinkItem {
   readonly label: string;
@@ -59,6 +61,27 @@ export interface Experience {
   readonly points: readonly Point[];
   readonly stack?: readonly string[];
 }
+
+interface ProjectBase {
+  readonly name: string;
+  /** The line above the name, for example "hackathon · LifeHack 2025". */
+  readonly kind: string;
+  readonly summary: string;
+  /** The owner's role on the project, for example "Full-stack developer". */
+  readonly role: string;
+  /** What the owner built, when the role alone does not say. */
+  readonly built?: string;
+  readonly stack: NonEmpty<string>;
+  /** Shown beside the name; a card without one shows the name's initials. */
+  readonly logo?: ImageMetadata;
+}
+
+/** A card shows either links or a note in their place, never neither and never both. */
+export type Project = ProjectBase &
+  (
+    | { readonly links: NonEmpty<LinkItem>; readonly note?: never }
+    | { readonly note: string; readonly links?: never }
+  );
 
 /** A list the page cannot do without: an empty one is a type error. */
 export type NonEmpty<T> = readonly [T, ...T[]];
