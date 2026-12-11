@@ -1,0 +1,14 @@
+node_modules/
+
+# build and test output
+dist/
+.astro/
+test-results/
+
+# local files
+.DS_Store
+.env
+.env.*
+npm-debug.log*
+
+.claude
