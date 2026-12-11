@@ -1,11 +1,14 @@
 ---
 import AlgorithmListing from '../components/AlgorithmListing.astro';
 import Hero from '../components/Hero.astro';
+import NavBar from '../components/NavBar.astro';
 import { profile } from '../data/profile';
+import { sections } from '../data/sections';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base title={profile.name}>
+  <NavBar name={profile.name} sections={sections} />
   <main id="main" class="wrap">
     <section id="top" aria-label="Introduction">
       <Hero profile={profile} />

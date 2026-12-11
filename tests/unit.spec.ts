@@ -1,0 +1,13 @@
+import { expect, test } from '@playwright/test';
+import { initials } from '../src/lib/initials';
+
+for (const { title, name, expected } of [
+  { title: 'two words give both first letters', name: 'Ada Lovelace', expected: 'AL' },
+  { title: 'three words give only the first two letters', name: 'Ada King Lovelace', expected: 'AK' },
+  { title: 'a first letter outside the basic plane stays whole', name: '\u{1F680} Launch', expected: '\u{1F680}L' },
+  { title: 'one word gives one letter', name: 'Ada', expected: 'A' },
+]) {
+  test(`initials: ${title}`, () => {
+    expect(initials(name)).toBe(expected);
+  });
+}

@@ -1,0 +1,56 @@
+---
+import type { NumberedSection } from '../data/types';
+import { initials } from '../lib/initials';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  name: string;
+  sections: readonly NumberedSection[];
+}
+
+const { name, sections } = Astro.props;
+---
+
+<header class="sticky top-0 z-10 border-b border-rule bg-bg">
+  <nav
+    aria-label="Sections"
+    class="wrap flex min-h-[52px] flex-wrap items-center justify-between gap-x-2 wide:min-h-[64px] wide:gap-x-4"
+  >
+    {/* The negative margins keep the 40 px wide tap area from moving the other controls: it reaches into the page padding on the left and into the bar's 8 px gap on the right (-mr-2), leaving 8 px to the next link at 320 px; 44 px would leave 4. The outline is drawn inside the box on a phone, because the box starts at the screen edge. The visible text leads the accessible name (WCAG 2.5.3); only ", top of page" is added. */}
+    <a href="#top" class="-mr-2 -ml-4 inline-flex min-h-11 min-w-10 items-center pl-4 font-bold text-text no-underline max-wide:focus-visible:outline-offset-[-3px] wide:m-0 wide:inline wide:min-h-0 wide:min-w-0 wide:p-0 wide:pointer-coarse:inline-flex wide:pointer-coarse:min-h-11"
+      ><span class="hidden wide:inline">{name}</span><span class="wide:hidden">{initials(name)}</span
+      ><span class="sr-only">, top of page</span></a
+    >
+    <ul role="list" class="flex items-center gap-2 text-[13px] wide:gap-6 wide:text-[15px]">
+      {
+        sections.map((section) => (
+          <li>
+            <a
+              href={`#${section.id}`}
+              class="group inline-flex min-h-11 items-center border-b-2 border-transparent text-text no-underline aria-[current]:border-accent wide:inline-block wide:min-h-0 wide:py-2 wide:pointer-coarse:inline-flex wide:pointer-coarse:min-h-11"
+            >
+              <i class="mr-1.5 hidden font-serif text-[15px] leading-[normal] text-muted italic group-aria-[current]:text-accent wide:inline-block">
+                §{section.number}
+              </i>
+              {section.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="hidden wide:block">
+        <a
+          href="#top"
+          data-resume-highlight
+          class="inline-block rounded-sm border-2 border-accent px-3 py-1.5 no-underline pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+        >
+          Resume
+        </a>
+      </li>
+      <li><ThemeToggle /></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  import '../scripts/resume-highlight';
+</script>

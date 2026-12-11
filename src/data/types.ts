@@ -10,6 +10,19 @@ export interface ResumeLink {
   readonly file: string;
 }
 
+export interface Section {
+  readonly id: string;
+  /** Short name in the navigation bar. */
+  readonly label: string;
+  /** Full heading text. */
+  readonly title: string;
+}
+
+export interface NumberedSection extends Section {
+  /** Shown after "§" in the navigation bar and the heading; the section's position in the list. */
+  readonly number: number;
+}
+
 export interface Profile {
   readonly name: string;
   readonly headline: string;
