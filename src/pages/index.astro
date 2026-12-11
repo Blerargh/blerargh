@@ -2,8 +2,11 @@
 import AlgorithmListing from '../components/AlgorithmListing.astro';
 import Hero from '../components/Hero.astro';
 import NavBar from '../components/NavBar.astro';
+import Section from '../components/Section.astro';
+import TimelineEntry from '../components/TimelineEntry.astro';
+import { experience } from '../data/experience';
 import { profile } from '../data/profile';
-import { sections } from '../data/sections';
+import { sectionById, sections } from '../data/sections';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -15,5 +18,8 @@ import Base from '../layouts/Base.astro';
       <AlgorithmListing introduce={profile.introduce} links={profile.links} />
       <p class="mt-6 max-w-[68ch] text-[19px]">{profile.goal}</p>
     </section>
+    <Section section={sectionById('exp')}>
+      {experience.map((entry) => <TimelineEntry entry={entry} />)}
+    </Section>
   </main>
 </Base>

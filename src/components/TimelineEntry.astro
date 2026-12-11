@@ -1,0 +1,43 @@
+---
+import type { Experience } from '../data/types';
+import TagList from './TagList.astro';
+
+interface Props {
+  entry: Experience;
+}
+
+const { entry } = Astro.props;
+---
+
+<article class="mt-11 grid grid-cols-1 gap-x-6 wide:grid-cols-[1fr_auto]">
+  <h3 class="text-[20px] font-bold">
+    {entry.role} <span class="font-normal text-soft">· {entry.organisation}</span>
+  </h3>
+  <span class="comment note whitespace-nowrap">
+    {entry.period}
+  </span>
+  <ul
+    class="col-span-full mt-2 max-w-[76ch] list-disc pl-5 text-soft marker:text-rule [&>li+li]:mt-1"
+  >
+    {
+      entry.points.map((point) => (
+        <li>
+          {point.map((part) =>
+            typeof part === 'string' ? (
+              part
+            ) : (
+              <a href={part.href} rel="noopener noreferrer">
+                {part.label}
+              </a>
+            ),
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  {
+    entry.stack?.length ? (
+      <TagList items={entry.stack} label="Stack" class="col-span-full mt-3" />
+    ) : null
+  }
+</article>

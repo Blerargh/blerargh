@@ -1,0 +1,17 @@
+---
+interface Props {
+  items: readonly string[];
+  label?: string;
+  class?: string;
+}
+
+const { items, label, class: className } = Astro.props;
+---
+
+<ul
+  role="list"
+  aria-label={label}
+  class:list={['flex flex-wrap gap-2 font-mono text-[13px] leading-[1.5]', className]}
+>
+  {items.map((tag) => <li class="rounded-sm border border-rule px-2 py-0.5">{tag}</li>)}
+</ul>

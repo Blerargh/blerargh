@@ -49,5 +49,16 @@ export interface Profile {
   };
 }
 
+/** Text and links in reading order, so a link can sit in the middle of a sentence. */
+export type Point = readonly (string | LinkItem)[];
+
+export interface Experience {
+  readonly role: string;
+  readonly organisation: string;
+  readonly period: string;
+  readonly points: readonly Point[];
+  readonly stack?: readonly string[];
+}
+
 /** A list the page cannot do without: an empty one is a type error. */
 export type NonEmpty<T> = readonly [T, ...T[]];
