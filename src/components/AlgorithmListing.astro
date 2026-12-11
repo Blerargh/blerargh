@@ -1,0 +1,67 @@
+---
+import type { Profile } from '../data/types';
+
+interface Props {
+  introduce: Profile['introduce'];
+  links: Profile['links'];
+}
+
+const { introduce, links } = Astro.props;
+
+const variable = 'font-mono text-[0.88em] text-accent not-italic';
+const line = 'grid grid-cols-[32px_1fr] gap-x-2 wide:grid-cols-[40px_1fr_auto]';
+const note = 'comment note col-start-2 wide:col-auto wide:whitespace-nowrap';
+// Real spaces keep the operator apart in the text a screen reader or a copy reads.
+const operator = 'mx-[0.15em] text-muted';
+---
+
+<figure class="mt-10 border-y-2 border-text font-serif text-[16px] leading-[1.55] wide:text-[18px]">
+  <figcaption class="border-b border-text py-2">
+    <b>Algorithm 1</b>&ensp;<span class="font-mono text-[16px]">Introduce</span>(<var class={variable}>visitor</var>)
+  </figcaption>
+  <dl class="grid grid-cols-[88px_1fr] pt-2">
+    <dt class="font-bold">Input:</dt>
+    <dd>a visitor with thirty seconds</dd>
+    <dt class="font-bold">Output:</dt>
+    <dd>enough evidence to start a conversation</dd>
+  </dl>
+  <ol role="list" class="py-2">
+    <li class={line}>
+      <span><var class={variable}>study</var><span class={operator}> ← </span>{introduce.study}</span>
+      <span class={note}>{introduce.studyYears}</span>
+    </li>
+    <li class={line}>
+      <span><var class={variable}>work</var><span class={operator}> ← </span>{introduce.work}</span>
+    </li>
+    <li class={line}>
+      <span><b>for each</b> project <var class={variable}>p</var> in selected work <b>do</b></span>
+    </li>
+    <li class={line}>
+      <span class="pl-8">show <var class={variable}>p.problem</var>, <var class={variable}>p.role</var>, <var class={variable}>p.stack</var>, <var class={variable}>p.result</var></span>
+    </li>
+    <li class={line}>
+      <span><b>end for</b></span>
+    </li>
+    <li class={line}>
+      <span><b>return</b> {['resume', ...links.map((item) => item.label), 'email'].join(', ')}</span>
+    </li>
+  </ol>
+</figure>
+
+<style>
+  ol {
+    counter-reset: line;
+  }
+  li {
+    counter-increment: line;
+  }
+  li::before {
+    /* The counter is decoration beside a real ordered list: the empty alternative hides it. */
+    content: counter(line) ':';
+    content: counter(line) ':' / '';
+    padding-right: 8px;
+    font-size: 16px;
+    color: var(--color-muted);
+    text-align: right;
+  }
+</style>

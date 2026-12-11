@@ -1,9 +1,16 @@
 ---
+import AlgorithmListing from '../components/AlgorithmListing.astro';
+import Hero from '../components/Hero.astro';
+import { profile } from '../data/profile';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Terry Si">
+<Base title={profile.name}>
   <main id="main" class="wrap">
-    <h1>Terry Si</h1>
+    <section id="top" aria-label="Introduction">
+      <Hero profile={profile} />
+      <AlgorithmListing introduce={profile.introduce} links={profile.links} />
+      <p class="mt-6 max-w-[68ch] text-[19px]">{profile.goal}</p>
+    </section>
   </main>
 </Base>
