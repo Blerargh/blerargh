@@ -8,7 +8,11 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'list',
   use: { baseURL, channel: 'chrome' },
-  projects: [{ name: 'functional' }],
+  projects: [
+    { name: 'functional', testIgnore: 'perf.spec.ts' },
+    // The throttled loads would compete with the other specs for CPU, so they run after them.
+    { name: 'performance', testMatch: 'perf.spec.ts', dependencies: ['functional'] },
+  ],
   webServer: {
     command: 'npm run build && npm run preview',
     url: baseURL,
